@@ -1,3 +1,28 @@
+/* ============================================================
+   SEED — Datos de prueba
+   URL: /api/seed   (solo en desarrollo)
+
+   ¿Qué hace?
+   BORRA todas las colecciones y las vuelve a crear con datos
+   inventados: 2 empresas, 4 cargos, 4 tarifas y 5 trabajadores.
+
+   ¿Para qué sirve?
+   Para tener con qué probar sin ir metiendo datos a mano, y para
+   dejar la base de datos en un estado conocido cuando algo falla.
+
+   ¿Cómo se usa?
+   npm run dev  →  abrir localhost:3000/api/seed en el navegador
+
+   ⚠ CUIDADO
+   - Borra TODO. No lo lances si hay algo que quieras conservar.
+   - Bloqueado en produccion a proposito (ver el if de abajo).
+   - Los datos son INVENTADOS. Ver D-011: nada real hasta que
+     exista el login.
+
+   Mantenimiento: cada vez que añadas un modelo nuevo, añadelo
+   aqui tambien o el seed dejara de dejar la base de datos completa.
+   ============================================================ */
+
 import { NextResponse } from 'next/server';
 import { conectarBD } from '@/lib/mongodb';
 import { Empresa } from '@/models/Empresa';
@@ -21,8 +46,8 @@ export async function GET() {
 
   // --- 1. Empresas (no dependen de nada) ---
   const empresas = await Empresa.insertMany([
-    { nombre: 'Construcciones Ejemplo S.L.', cif: 'B00000001', activa: true },
-    { nombre: 'Reformas Ejemplo S.L.',       cif: 'B00000002', activa: true },
+    { nombre: 'Construcciones Ejemplo S.L.', cif: 'B00000001', activo: true },
+    { nombre: 'Reformas Ejemplo S.L.',       cif: 'B00000002', activo: true },
   ]);
 
   const empresaPrincipal = empresas[0]._id;
