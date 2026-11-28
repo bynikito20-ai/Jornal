@@ -1,11 +1,12 @@
-FASE 3 (continuacion) - Alta y edicion de trabajadores desde la web.
+FASE 3 (continuacion) - Validacion y errores en el alta.
 
-Hasta ahora solo LEO datos. Toca poder ESCRIBIRLOS sin el seed:
-1. Formulario de alta en /trabajadores/nuevo
-2. Server Action que valide y guarde
-3. Edicion y baja logica (activo: false, nunca borrar)
-4. Listado de obras y su CRUD
+1. Envolver Trabajador.create en try/catch
+2. Detectar el duplicado de DNI (codigo 11000) y devolver un mensaje
+   entendible, no la pantalla de error de Next
+3. Mostrar el mensaje en el formulario sin perder lo ya escrito
+4. Validar el DNI con una expresion regular antes de guardar
 
-Pendiente de preguntar a mi padre:
-- ¿Las obras pertenecen a una sociedad concreta? (D-012)
-- ¿El IBAN hace falta en la aplicacion o lo tiene la gestoria? (D-008)
+Luego: edicion, baja logica (activo: false) y CRUD de obras.
+
+Ojo: redirect() funciona lanzando una excepcion internamente, asi
+que NO puede ir dentro del try. Va despues del catch.

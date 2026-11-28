@@ -9,6 +9,38 @@ Cuaderno de bitácora del proyecto. Una entrada por sesión de trabajo.
 
 ---
 
+
+## 2026-11-28 · sabado · ~3 h
+
+**Hecho**
+- Formulario de alta en /trabajadores/nuevo con desplegables de
+  cargo y empresa leidos de la base de datos.
+- Server Action crearTrabajador en app/trabajadores/acciones.ts.
+- Primer trabajador dado de alta desde la web.
+
+**Aprendido**
+- route.ts devuelve datos (API), page.tsx devuelve pagina. El nombre
+  de la funcion ES el verbo HTTP: GET, POST...
+- htmlFor/id unen etiqueta y campo (accesibilidad). El `name` es el
+  que viaja al servidor.
+- Un <form> sin action hace un GET y mete los datos en la URL.
+- .lean() devuelve objetos planos sin las herramientas de Mongoose.
+- Las clases raras del HTML son Tailwind: m=margin, p=padding,
+  x=horizontal, y el numero son pixeles/4.
+- Cambiar un SCHEMA exige reiniciar npm run dev. El patron
+  mongoose.models.X reutiliza el modelo viejo de memoria.
+- Cambiar el modelo NO cambia los documentos ya guardados. Mongo no
+  tiene estructura fija: los documentos viejos conservan los campos
+  antiguos.
+
+**Atascado en**
+- Desplegable de empresas vacio, casi una hora. Eran dos cosas a la
+  vez: el campo activo/activa descuadrado entre modelo, seed y
+  consulta, y el servidor sin reiniciar tras cambiar el schema.
+- Lo resolvi con console.log de Empresa.find({}) para ver que habia
+  REALMENTE guardado. Eso descarto la mitad de las hipotesis.
+  TECNICA A RECORDAR: antes de tocar nada, averiguar que hay de verdad.
+
 ## 2026-11-25 · miércoles · ~3 h
 
 **Hecho**
