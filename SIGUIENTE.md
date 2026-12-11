@@ -1,12 +1,8 @@
-FASE 3 (continuacion) - Validacion y errores en el alta.
+FASE 3 (continuacion) - Edicion y baja de trabajadores.
 
-1. Envolver Trabajador.create en try/catch
-2. Detectar el duplicado de DNI (codigo 11000) y devolver un mensaje
-   entendible, no la pantalla de error de Next
-3. Mostrar el mensaje en el formulario sin perder lo ya escrito
-4. Validar el DNI con una expresion regular antes de guardar
+1. Pagina /trabajadores/[id] con el formulario relleno
+2. Accion actualizarTrabajador (reutilizar la validacion del DNI)
+3. Baja logica: boton que pone activo:false, NUNCA borrar
+4. Filtro en el listado para ver tambien los dados de baja
 
-Luego: edicion, baja logica (activo: false) y CRUD de obras.
-
-Ojo: redirect() funciona lanzando una excepcion internamente, asi
-que NO puede ir dentro del try. Va despues del catch.
+Luego: CRUD de obras, y con eso la Fase 3 queda cerrada.

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { conectarBD } from '@/lib/mongodb';
 import { Trabajador } from '@/models/Trabajador';
 import { Cargo } from '@/models/Cargo';
@@ -30,10 +31,22 @@ export default async function PaginaTrabajadores() {
 
   return (
     <main className="mx-auto max-w-4xl p-8">
-      <h1 className="mb-1 text-2xl font-bold">Trabajadores</h1>
-      <p className="mb-6 text-sm text-gray-500">
-        {docs.length} activos · datos de prueba
-      </p>
+      {/* Cabecera: titulo a la izquierda, boton a la derecha */}
+      <div className="mb-6 flex items-end justify-between">
+        <div>
+          <h1 className="text-2xl font-bold">Trabajadores</h1>
+          <p className="text-sm text-gray-500">
+            {docs.length} activos · datos de prueba
+          </p>
+        </div>
+
+        <Link
+          href="/trabajadores/nuevo"
+          className="rounded bg-black px-4 py-2 text-sm font-medium text-white"
+        >
+          Nuevo trabajador
+        </Link>
+      </div>
 
       <table className="w-full text-sm">
         <thead>
