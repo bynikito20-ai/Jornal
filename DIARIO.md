@@ -9,6 +9,39 @@ Cuaderno de bitácora del proyecto. Una entrada por sesión de trabajo.
 
 ---
 
+## 2026-12-16 · miercoles (continuacion) · ~2 h
+
+**Hecho**
+- models/Obra.ts: codigo, nombre, empresaId, cliente, direccion,
+  estado, fechaInicio, fechaFin, notas.
+- Confirmado con mi padre que cada obra pertenece a una de las dos
+  sociedades → empresaId obligatorio. Cierra la D-012.
+- Obras añadidas al seed (3, repartidas entre las dos empresas y
+  una ya finalizada, para tener algo que filtrar).
+- CRUD completo de obras: listado con filtro por estado, alta,
+  edicion, finalizar y reabrir.
+- Barra de navegacion en layout.tsx.
+- Arreglado lang="en" → "es" y el title "Create Next App" → "Jornal".
+
+**Aprendido**
+- enum en el schema limita un campo a una lista de valores fijos.
+  Mejor que un booleano cuando el ciclo de vida puede crecer: la
+  obra puede llegar a tener mas estados, el trabajador no.
+- {condicion && <algo/>} en JSX pinta solo si se cumple. Lo use
+  para la columna Fin, que solo tiene sentido en las finalizadas.
+- layout.tsx envuelve TODAS las paginas. Lo que pongas ahi sale en
+  todas sin repetirlo.
+- lang del html no es decorativo: afecta al corrector, a la
+  traduccion automatica y a como pronuncian los lectores de pantalla.
+
+**Observacion**
+Las obras me han costado la mitad que los trabajadores. Mismo patron:
+modelo → seed → acciones → formulario → listado → [id]. Ya no estoy
+improvisando cada pantalla.
+
+**FASE 3 CERRADA** · Verificada con la lista completa de pruebas,
+incluidos los casos de error, en local y en produccion.
+
 ## 2026-12-16 · miercoles · ~3 h
 
 **Hecho**
