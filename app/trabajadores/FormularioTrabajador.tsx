@@ -1,26 +1,46 @@
 'use client';
 
 import { useActionState } from 'react';
-import { crearTrabajador, type EstadoFormulario } from '../acciones';
+import type { EstadoFormulario } from './acciones';
 
 type Opcion = { id: string; nombre: string };
+
+// La forma de una Server Action de formulario.
+type Accion = (
+  estadoPrevio: EstadoFormulario,
+  formData: FormData
+) => Promise<EstadoFormulario>;
 
 const estadoInicial: EstadoFormulario = {};
 
 export default function FormularioTrabajador({
   cargos,
   empresas,
+  accion,
+  inicial,
+  id,
 }: {
   cargos: Opcion[];
   empresas: Opcion[];
+  accion: Accion;
+  inicial?: EstadoFormulario['valores'];   // valores al editar
+  id?: string;                              // solo al editar
 }) {
-  // estado   → lo que devolvio la accion la ultima vez (error y valores)
-  // accion   → la version de la accion que va en el <form>
-  // enviando → true mientras se esta guardando
-  const [estado, accion, enviando] = useActionState(crearTrabajador, estadoInicial);
+  const [estado, enviar, enviando] = useActionState(accion, estadoInicial);
+
+  // Que valores se pintan:
+  // 1. Si acaba de fallar un envio, lo que el usuario escribio.
+  // 2. Si no, lo que venga de la base de datos (al editar).
+  // 3. Si no hay nada, vacio (al crear).
+  const v = estado.valores ?? inicial;
+
+  const editando = Boolean(id);
 
   return (
-    <form action={accion} className="space-y-4">
+    <form action={enviar} className="space-y-4">
+      {/* Al editar, el id viaja escondido junto al resto de campos */}
+      {editando && <input type="hidden" name="id" value={id} />}
+
       {estado.error && (
         <p className="rounded border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-700">
           {estado.error}
@@ -36,7 +56,7 @@ export default function FormularioTrabajador({
           name="nombre"
           type="text"
           required
-          defaultValue={estado.valores?.nombre ?? ''}
+          defaultValue={v?.nombre ?? ''}
           className="w-full rounded border border-gray-300 px-3 py-2"
         />
       </div>
@@ -50,7 +70,7 @@ export default function FormularioTrabajador({
           name="apellidos"
           type="text"
           required
-          defaultValue={estado.valores?.apellidos ?? ''}
+          defaultValue={v?.apellidos ?? ''}
           className="w-full rounded border border-gray-300 px-3 py-2"
         />
       </div>
@@ -64,7 +84,7 @@ export default function FormularioTrabajador({
           name="dni"
           type="text"
           required
-          defaultValue={estado.valores?.dni ?? ''}
+          defaultValue={v?.dni ?? ''}
           className="w-full rounded border border-gray-300 px-3 py-2 uppercase"
         />
       </div>
@@ -73,14 +93,14 @@ export default function FormularioTrabajador({
         <label htmlFor="cargoId" className="mb-1 block text-sm font-medium">
           Cargo
         </label>
-        {/* El key obliga a React a montar un select nuevo cuando cambia
-            el valor, que es la unica forma de que se aplique defaultValue */}
+        {/* El key obliga a montar un select nuevo cuando cambia el
+            valor, que es la unica forma de que se aplique defaultValue */}
         <select
           id="cargoId"
           name="cargoId"
           required
-          key={estado.valores?.cargoId ?? 'vacio'}
-          defaultValue={estado.valores?.cargoId ?? ''}
+          key={v?.cargoId ?? 'vacio'}
+          defaultValue={v?.cargoId ?? ''}
           className="w-full rounded border border-gray-300 px-3 py-2"
         >
           <option value="">Elige un cargo</option>
@@ -100,8 +120,8 @@ export default function FormularioTrabajador({
           id="empresaId"
           name="empresaId"
           required
-          key={estado.valores?.empresaId ?? 'vacio'}
-          defaultValue={estado.valores?.empresaId ?? ''}
+          key={v?.empresaId ?? 'vacio'}
+          defaultValue={v?.empresaId ?? ''}
           className="w-full rounded border border-gray-300 px-3 py-2"
         >
           <option value="">Elige una empresa</option>
@@ -117,13 +137,12 @@ export default function FormularioTrabajador({
         <label htmlFor="fechaAlta" className="mb-1 block text-sm font-medium">
           Fecha de alta
         </label>
-        {/* type="date" devuelve YYYY-MM-DD, el mismo formato que guardamos */}
         <input
           id="fechaAlta"
           name="fechaAlta"
           type="date"
           required
-          defaultValue={estado.valores?.fechaAlta ?? ''}
+          defaultValue={v?.fechaAlta ?? ''}
           className="w-full rounded border border-gray-300 px-3 py-2"
         />
       </div>
@@ -136,7 +155,7 @@ export default function FormularioTrabajador({
           id="telefono"
           name="telefono"
           type="tel"
-          defaultValue={estado.valores?.telefono ?? ''}
+          defaultValue={v?.telefono ?? ''}
           className="w-full rounded border border-gray-300 px-3 py-2"
         />
       </div>
@@ -146,7 +165,7 @@ export default function FormularioTrabajador({
         disabled={enviando}
         className="rounded bg-black px-4 py-2 text-white disabled:bg-gray-400"
       >
-        {enviando ? 'Guardando…' : 'Guardar'}
+        {enviando ? 'Guardando…' : editando ? 'Guardar cambios' : 'Crear trabajador'}
       </button>
     </form>
   );

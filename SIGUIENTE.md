@@ -1,8 +1,17 @@
-FASE 3 (continuacion) - Edicion y baja de trabajadores.
+FASE 3 (ultimo tramo) - CRUD de obras.
 
-1. Pagina /trabajadores/[id] con el formulario relleno
-2. Accion actualizarTrabajador (reutilizar la validacion del DNI)
-3. Baja logica: boton que pone activo:false, NUNCA borrar
-4. Filtro en el listado para ver tambien los dados de baja
+Mismo patron que trabajadores, pero mas simple (no hay DNI ni
+referencias a otros modelos, salvo quiza la empresa):
+1. models/Obra.ts: codigo, nombre, cliente, direccion, estado,
+   fechaInicio, fechaFin
+2. Añadir obras al seed
+3. /obras con el listado
+4. /obras/nuevo y /obras/[id]
+5. Finalizar obra (estado: 'finalizada') en vez de borrar
 
-Luego: CRUD de obras, y con eso la Fase 3 queda cerrada.
+PENDIENTE DE PREGUNTAR A MI PADRE (bloquea el modelo de Obra):
+- ¿Las obras pertenecen a una sociedad concreta? (D-012)
+- ¿Cuantas obras activas suele haber a la vez?
+
+Despues de obras: FASE 2, autenticacion. Y recordar D-011: los 40
+trabajadores reales NO entran hasta que el login funcione.

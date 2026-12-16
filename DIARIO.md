@@ -9,6 +9,39 @@ Cuaderno de bitácora del proyecto. Una entrada por sesión de trabajo.
 
 ---
 
+## 2026-12-16 · miercoles · ~3 h
+
+**Hecho**
+- Accion actualizarTrabajador, con la lectura y validacion sacadas
+  a leerFormulario() para no duplicarlas con crear.
+- Formulario generalizado: el mismo sirve para crear y para editar,
+  recibiendo la accion y los valores iniciales como props.
+- Ruta dinamica /trabajadores/[id] con la pagina de edicion.
+- Enlace Editar en el listado.
+- Baja logica (activo:false + fechaBaja) y reactivar.
+- Filtro ?baja=1 para ver los dados de baja.
+- lib/fechas.ts con hoyISO() y aFechaEspanola().
+
+**Aprendido**
+- findByIdAndUpdate NO valida si no le pasas runValidators:true.
+  create() si valida. Trampa gorda de Mongoose.
+- Las uniones discriminadas ({ok:true,...} | {ok:false,...}) son la
+  forma limpia de devolver "bien o mal" en TypeScript. Con
+  'error' in objeto TS no se fia.
+- Carpeta [id] = ruta dinamica. Lo concreto (nuevo/) gana a lo
+  generico ([id]/).
+- params y searchParams llegan como PROMESA en Next 15+.
+- toISOString() usa UTC: entre las 00:00 y las 01:00 en España
+  devuelve el dia anterior. Usar Intl con timeZone explicito.
+- Un <form> no puede ir dentro de otro.
+
+**Atascado en**
+- Pagina en blanco al probar el 404. No era el 404: estaba entrando
+  por la IP de red (192.168.56.1) en vez de localhost, y Next
+  bloquea los recursos de desarrollo entre origenes distintos.
+  La terminal lo decia en el primer aviso. LEER LA TERMINAL ENTERA,
+  no solo las ultimas lineas.
+
 
 ## 2026-11-28 · sabado · ~3 h
 

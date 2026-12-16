@@ -1,7 +1,8 @@
 import { conectarBD } from '@/lib/mongodb';
 import { Cargo } from '@/models/Cargo';
 import { Empresa } from '@/models/Empresa';
-import FormularioTrabajador from './FormularioTrabajador';
+import FormularioTrabajador from '../FormularioTrabajador';
+import { crearTrabajador } from '../acciones';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,7 +22,11 @@ export default async function PaginaNuevoTrabajador() {
   return (
     <main className="mx-auto max-w-xl p-8">
       <h1 className="mb-6 text-2xl font-bold">Nuevo trabajador</h1>
-      <FormularioTrabajador cargos={cargos} empresas={empresas} />
+      <FormularioTrabajador
+        cargos={cargos}
+        empresas={empresas}
+        accion={crearTrabajador}
+      />
     </main>
   );
 }
